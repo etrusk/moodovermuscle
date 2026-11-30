@@ -18,6 +18,7 @@
   "packageRules": [
     {
       "description": "Auto-merge non-breaking npm/pnpm updates",
+      "minimumReleaseAge": "14 days",
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["patch", "minor"],
       "groupName": "non-breaking dependencies",
@@ -40,6 +41,7 @@
     },
     {
       "description": "Auto-merge GitHub Actions updates",
+      "minimumReleaseAge": "14 days",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["patch", "minor"],
       "automerge": true,

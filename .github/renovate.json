@@ -40,6 +40,11 @@
       "groupName": null
     },
     {
+      "description": "vitest and its plugins require matching majors, so they must move together.",
+      "matchPackageNames": ["vitest", "@vitest/**"],
+      "groupName": "vitest"
+    },
+    {
       "description": "Auto-merge GitHub Actions updates",
       "minimumReleaseAge": "14 days",
       "matchManagers": ["github-actions"],

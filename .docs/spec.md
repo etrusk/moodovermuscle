@@ -31,7 +31,7 @@
 
 - **Framework**: Next.js (App Router), TypeScript end-to-end. Versions in `package.json`.
 - **Database**: Neon PostgreSQL via Prisma (driver adapter — see `architecture.md`); schema in `prisma/schema.prisma`.
-- **Email**: fire-and-forget Nodemailer/SMTP — email failures never block a booking.
+- **Email**: Nodemailer/SMTP, awaited with a deadline. Email failures never block a booking.
 - **Auth**: JWT (jose) in HTTP-only cookies, 8-hour admin sessions; a single hardcoded admin.
 - **Testing**: Vitest + Testing Library + Playwright + MSW; automated quality gates (lint, type-check, critical tests, security scan, build verify).
 - **Deployment**: Vercel + GitHub Actions CI/CD; `main` = prod, `preview` = staging.
@@ -77,7 +77,6 @@ interface AvailabilityResponse {
 
 **Non-critical (warn, non-blocking):**
 - Overall Lighthouse performance ≥85%; bundle <1MB.
-- Full integration suite (CI runs it `continue-on-error`).
 
 ## Scope
 

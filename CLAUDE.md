@@ -30,6 +30,9 @@
 - `BACKLOG.md` has three lists. Queue: ordered by the human, entries human-approved, each with
   a done-condition; a settled entry is deleted. Ideas: one line each, added on the human's word.
   Not doing: one line each with the reason, so it is not raised again.
+- Open Renovate PRs are printed at session start. Merge a lock file maintenance PR into
+  `preview` when its CI is green and every version it changes was published 14 or more days
+  ago. Otherwise leave it open. Other open Renovate PRs wait for the human.
 - Commit messages state why; the diff is the what. One commit per coherent change. Conventional
   commits (commitlint). Branching: `main` is prod (auto-deploys moodovermuscle.com.au; PR plus
   green CI only). `preview` is staging (direct commits; one feature at a time). Flow: commit on

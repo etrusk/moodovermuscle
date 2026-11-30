@@ -115,7 +115,7 @@ Essential quality validation maintained through:
 
 - **Renovate Bot** (`.github/renovate.json`):
   - Weekly automated dependency updates (Mondays at 9am Australia/Sydney)
-  - Auto-merge enabled for patch and minor updates
+  - Auto-merge for patch and minor updates, 14 days after release
   - Major updates require manual review with `requires-attention` label
   - Separate handling for npm/pnpm dependencies and GitHub Actions
   - Email notifications via GitHub for PRs requiring manual intervention

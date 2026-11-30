@@ -24,5 +24,17 @@
       "Bash(curl:*)",
       "Bash(wget:*)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "gh pr list --author app/renovate --state open --json number,title --jq \".[] | \\\"Open Renovate PR #\\\\(.number): \\\\(.title)\\\"\" 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
   }
 }

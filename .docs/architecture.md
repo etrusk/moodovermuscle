@@ -21,7 +21,7 @@
 - **Framework**: Next.js 16 (App Router) - Mature, well-documented, excellent TypeScript support
 - **Database**: Neon PostgreSQL with Prisma ORM - Serverless, type-safe, familiar patterns
 - **Styling**: Tailwind CSS + shadcn/ui components - Rapid development, consistent design system
-- **Email**: Nodemailer with SMTP - Simple, reliable, fire-and-forget pattern
+- **Email**: Nodemailer with SMTP - awaited with an 8s deadline (see Email Architecture)
 - **Authentication**: jose (JWT) + bcryptjs - Edge Runtime compatible, secure password hashing
 - **Testing**: Vitest + React Testing Library + Playwright + MSW - Comprehensive, automated quality gates
 - **Performance**: Vercel Analytics + SpeedInsights - Zero-maintenance monitoring
@@ -137,7 +137,7 @@ model Booking {
 
 #### API Design Constraints
 
-- **Fire-and-Forget Email**: Email failures never block user workflows
+- **Email Never Blocks**: Email failures never block user workflows
 - **Transaction Safety**: All booking operations must be atomic with rollback capability
 - **Type Safety**: Zod validation on all inputs, TypeScript end-to-end
 - **Performance Budget**: API responses <500ms (95th percentile)
@@ -304,7 +304,7 @@ were verified working at the time, which ruled out the other explanation.
 
 **Gmail SMTP (Production Implementation):**
 - **Provider**: Gmail SMTP (`smtp.gmail.com:587`, STARTTLS)
-- **Library**: Nodemailer 9
+- **Library**: Nodemailer 10
 - **Scale Threshold**: Sufficient for 50-100 bookings/month (~2-4 emails/day)
 - **Configuration**: App-specific password via environment variables
 - **Awaited with an 8s deadline**: failures never block booking success, but they are reported to the customer via `notificationsDelivered`
@@ -558,14 +558,13 @@ jobs:
   - test-critical: Essential business logic tests (Vitest)
   - test-accessibility: WCAG 2.1 AA compliance (Playwright + axe-core)
   - build: Application build verification (Next.js)
+  - test-integration: Full integration suite (Vitest)
   
   # Warning Gates (Non-blocking):
-  - test-integration: Full integration suite (continue-on-error: true)
   - size-check: Bundle size monitoring (informational only)
   
 # CI Strategy:
 - Critical tests block merge (no exceptions)
-- Integration tests warn but don't block (non-blocking)
 - Accessibility failures trigger automated PR comments
 - All jobs use pnpm with frozen lockfile
 ```
@@ -580,15 +579,15 @@ jobs:
   - **package.json**: `build: "prisma generate && next build"` (DB migrations run via `build:deploy` / Vercel buildCommand, not the plain `build`)
   - **Vercel Integration**: Migrations run before Next.js build on every deployment
   - **Rollback**: Via Vercel deployment rollback + manual migration revert if needed
-  - **Safety**: Migrations are idempotent and tested in preview environments first
+  - **Safety**: Migrations are idempotent. Preview shares the production database, so a preview deploy applies its migrations to production
 
 ### Automated Dependency Management
 
 **Renovate Bot** (`.github/renovate.json`):
 - **Schedule**: Weekly updates (Mondays at 9am Australia/Sydney timezone)
 - **Auto-merge Strategy**:
-  - Patch updates (1.0.x): Auto-merge after quality gates pass
-  - Minor updates (1.x.0): Auto-merge after quality gates pass
+  - Patch updates (1.0.x): Auto-merge 14 days after release, once quality gates pass
+  - Minor updates (1.x.0): Auto-merge 14 days after release, once quality gates pass
   - Major updates (x.0.0): Require manual review with `requires-attention` label
 - **Separation**: npm/pnpm dependencies handled separately from GitHub Actions
 - **Notifications**: GitHub email for PRs requiring manual intervention
@@ -682,7 +681,7 @@ jobs:
 
 - **Neon PostgreSQL**: Database hosting and management
 - **Vercel Platform**: Deployment, monitoring, analytics
-- **Gmail SMTP**: Email delivery (fire-and-forget)
+- **Gmail SMTP**: Email delivery
 - **GitHub**: Code repository and CI/CD triggers
 
 ### Internal System Dependencies

@@ -68,6 +68,7 @@
   "dependencyDashboardLabels": ["dependencies"],
   "lockFileMaintenance": {
     "enabled": true,
+    "automerge": false,
     "schedule": ["before 10am on Monday"]
   },
   "vulnerabilityAlerts": {

@@ -67,10 +67,4 @@ prod, not just localhost:
 - Claude-in-Chrome: interactive browser automation (navigate, click, screenshot, read console
   and network) against any preview or prod URL. Local and interactive only; a person kicks it
   off. It is not an unattended CI gate.
-- Claude Design (claude.ai/design): interactive AI design surface. Prototype product UI on the
-  real brand before building, then hand off to Claude Code to implement with the real
-  components. Authorized 2026-07-12 (`/design consent` and `/design-login`); push the component
-  library with `/design-sync` (plan-approval gated: it lists the files it will write, you
-  approve). Local, interactive and person-initiated; not a CI gate. Design work only, in the
-  presentational layer (`components/ui`, `components/sections`); `components/` TSX stays canonical.
 Verified 2026-07-12.

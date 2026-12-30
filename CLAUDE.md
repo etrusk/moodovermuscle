@@ -18,7 +18,7 @@
 - Report failures honestly. Never silently retry, work around, or change tests or gates to
   force a pass. Fix the root cause.
 - Non-trivial change (several files, unfamiliar code, or the diff takes more than a sentence):
-  plan first, then run `/code-review` on the diff before committing. Act on findings that affect
+  run `/code-review` on the diff before committing. Act on findings that affect
   correctness or the stated requirement, not style.
 - Done means the gate is green, all tests passing and none skipped, with evidence shown.
 

@@ -234,7 +234,6 @@ git push origin main
 ### Performance Monitoring
 
 - Vercel Analytics and Speed Insights integrated for production monitoring
-- Automated Lighthouse audits via GitHub Actions
 - Critical quality gates enforced in CI/CD pipeline
 
 ## Contributing

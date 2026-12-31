@@ -1,6 +1,6 @@
 # MoodOverMuscle
 
-<!-- Baseline template. The project layer is this file, NOW.md, BACKLOG.md and .claude/gate.sh.
+<!-- Baseline template. The project layer is this file, now/, BACKLOG.md and .claude/gate.sh.
      Everything else is global: ~/.claude/CLAUDE.md, the hooks in ~/.claude/hooks,
      /session-end, advisor. Every line here is paid in every session; keep it short. -->
 
@@ -18,15 +18,27 @@
 - Report failures honestly. Never silently retry, work around, or change tests or gates to
   force a pass. Fix the root cause.
 - Non-trivial change (several files, unfamiliar code, or the diff takes more than a sentence):
-  plan first, then run `/code-review` on the diff before committing. Act on findings that affect
+  run `/code-review` on the diff before committing. Act on findings that affect
   correctness or the stated requirement, not style.
 - Done means the gate is green, all tests passing and none skipped, with evidence shown.
 
+## The business
+- `~/Projects/moodovermuscle-business/` is the other half of this project. Read, edit and message across the two
+  folders without asking, `.env` files aside, and follow the `CLAUDE.md` of the folder you edit.
+- Before you change what visitors are told, offered or asked, check it against `compliance/README.md` and
+  "Client scope" in `CLAUDE.md` there. Where the two differ, that folder is right.
+- This repo is public. It names nobody but Emilia, and her insurance, legal and money matters stay over there.
+
 ## State
-- `NOW.md` holds the one task in flight and its working notes, or nothing. It is printed at
-  session start. When it is empty and no task was given, the top entry of `BACKLOG.md` is next:
-  move it in, delete it there, start. A task that clears takes its NOW body and every artefact
-  it created with it. What is still open goes back to its BACKLOG entry, or is proposed as one.
+- If another session was already open in the main folder when yours started, edit tracked files other than
+  `BACKLOG.md` only in a worktree: call EnterWorktree with your task's name before the first edit, then run
+  `pnpm install` there. When the task is done, close it by the worktree steps in
+  `~/.claude/skills/session-end/SKILL.md`, without asking. You may push the task's branch
+  to open its pull request.
+- `now/` holds one note per task in flight, `now/<task>.md`: a title, one line each for Goal, Done when
+  and Next, then the working notes. The start hook lists them. When no task was given, take the top
+  `BACKLOG.md` entry with no note: write its note, start. The entry stays until the task closes, then goes
+  with the note and every artefact of the task. What is still open returns as an entry, or is proposed as one.
 - `BACKLOG.md` has three lists. Queue: ordered by the human, entries human-approved, each with
   a done-condition; a settled entry is deleted. Ideas: one line each, added on the human's word.
   Not doing: one line each with the reason, so it is not raised again.
@@ -67,10 +79,4 @@ prod, not just localhost:
 - Claude-in-Chrome: interactive browser automation (navigate, click, screenshot, read console
   and network) against any preview or prod URL. Local and interactive only; a person kicks it
   off. It is not an unattended CI gate.
-- Claude Design (claude.ai/design): interactive AI design surface. Prototype product UI on the
-  real brand before building, then hand off to Claude Code to implement with the real
-  components. Authorized 2026-07-12 (`/design consent` and `/design-login`); push the component
-  library with `/design-sync` (plan-approval gated: it lists the files it will write, you
-  approve). Local, interactive and person-initiated; not a CI gate. Design work only, in the
-  presentational layer (`components/ui`, `components/sections`); `components/` TSX stays canonical.
 Verified 2026-07-12.

@@ -22,6 +22,13 @@
   correctness or the stated requirement, not style.
 - Done means the gate is green, all tests passing and none skipped, with evidence shown.
 
+## The business
+- `~/Projects/moodovermuscle-business/` is the other half of this project. Read, edit and message across the two
+  folders without asking, `.env` files aside, and follow the `CLAUDE.md` of the folder you edit.
+- Before you change what visitors are told, offered or asked, check it against `compliance/README.md` and
+  "Client scope" in `CLAUDE.md` there. Where the two differ, that folder is right.
+- This repo is public. It names nobody but Emilia, and her insurance, legal and money matters stay over there.
+
 ## State
 - If another session was already open in the main folder when yours started, edit tracked files other than
   `BACKLOG.md` only in a worktree: call EnterWorktree with your task's name before the first edit, then run

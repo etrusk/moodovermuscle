@@ -1,7 +1,7 @@
 # Brand refresh and website redesign
 Goal: more free-session bookings, from one brand across the website, booking flow, emails and print.
 Done when: every line under the Done when heading below holds.
-Next: stage 0. The user merges PR 65, once `now/cross-spawn-fix.md` has made its audit check pass.
+Next: stage 0. The user merges PR 65.
 
 ## Brand refresh and website redesign
 
